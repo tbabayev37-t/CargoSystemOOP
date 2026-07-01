@@ -1,7 +1,7 @@
 ﻿public class InternationalShippingService : IShippingService
 {
-    public double CalculatePrice(double weight)
+    public decimal CalculateShippingPrice(Cargo cargo)
     {
-        return (weight*5)+20;
+        return (decimal)cargo.Weight * 12;
     }
 }

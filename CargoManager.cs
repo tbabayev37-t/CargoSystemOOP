@@ -1,16 +1,34 @@
 ﻿public class CargoManager
 {
-    private readonly IShippingService _shippingService;
-    public CargoManager(IShippingService shippingService)
+    private readonly List<Cargo> _cargos;
+    public CargoManager()
     {
-        _shippingService = shippingService;
+        _cargos = new List<Cargo>();
     }
-    public void ShipOrder(double weight)
+    public void AddCargo(Cargo cargo, IShippingService shippingService)
     {
-        double finalPrice = _shippingService.CalculatePrice(weight);
-        Console.WriteLine(" ----- Karqo Sistemi -----");
-        Console.WriteLine($"Mehsulun cekisi: {weight}");
-        Console.WriteLine($"Yekun catdirilma qiymeti: {finalPrice}");
-        Console.WriteLine(" -------------------------");
+        decimal price = shippingService.CalculateShippingPrice(cargo);
+
+        cargo.Price = price;
+
+        _cargos.Add(cargo);
+
+        Console.WriteLine($"[SİSTEM]: {cargo.ReceiverName} adına olan kargo sistemə elave olundu. Qiymet: {price} AZN");
+    }
+
+    public void DisplayAllCargos()
+    {
+        Console.WriteLine("\n====== BÜTÜN KARQOLARIN SİYAHISI ======");
+        if (_cargos.Count == 0)
+        {
+            Console.WriteLine("Sistemde hele ki, heç bir kargo yoxdur.");
+            return;
+        }
+
+        foreach (var cargo in _cargos)
+        {
+            Console.WriteLine($"ID: {cargo.Id} | Alıcı: {cargo.ReceiverName} | Çeki: {cargo.Weight} kq | Qiymet: {cargo.Price} AZN");
+        }
+        Console.WriteLine("=======================================\n");
     }
 }
